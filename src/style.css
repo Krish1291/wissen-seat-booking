@@ -1,0 +1,244 @@
+/* ----------------- Global Reset & Fonts ----------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ----------------- Body Background ----------------- */
+body {
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* ----------------- Main Container ----------------- */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 90vh; /* almost full height */
+  padding: 30px 40px;
+  background: #ffffffcc;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  overflow-x: auto; /* allows horizontal scroll for small screens */
+}
+
+/* ----------------- Header ----------------- */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #1f3c88;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ----------------- Controls ----------------- */
+.controls {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.controls select,
+.controls input[type="date"] {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  background: #f9f9f9;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.controls select:hover,
+.controls input[type="date"]:hover {
+  border-color: #ff5722;
+  box-shadow: 0 6px 15px rgba(255,87,34,0.2);
+}
+
+.controls select:focus,
+.controls input[type="date"]:focus {
+  border-color: #ff5722;
+  box-shadow: 0 0 0 4px rgba(255,87,34,0.15);
+}
+
+/* ----------------- Week Allocation View ----------------- */
+.week-view {
+  margin: 30px 0 40px;
+  padding: 25px 30px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ffe0b2, #ffcc80); /* warm classy gradient */
+  color: #3e3e3e;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.week-view:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.2);
+}
+
+.week-view h2 {
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+  color: #bf360c;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.7);
+}
+
+.schedule-box {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.schedule-box p {
+  flex: 1 1 45%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #3e3e3e;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.schedule-box p:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.schedule-box p::before {
+  content: attr(data-day) " - ";
+  font-weight: 700;
+  color: #d84315;
+}
+
+.summary-box {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 18px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.summary-box p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #3e3e3e;
+}
+
+/* ----------------- Seat Grid ----------------- */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.seat {
+  position: relative;
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Hover effect */
+.seat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+/* Seat Types */
+.seat.fixed {
+  background: linear-gradient(135deg, #64b5f6, #1976d2);
+  color: #fff;
+}
+
+.seat.buffer {
+  background: linear-gradient(135deg, #fff176, #fbc02d);
+  color: #333;
+}
+
+.seat.vacant {
+  background: linear-gradient(135deg, #81c784, #388e3c);
+  color: #fff;
+}
+
+.seat.booked {
+  background: linear-gradient(135deg, #e57373, #d32f2f);
+  color: #fff;
+}
+
+/* Seat Label */
+.seat p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Button inside seat */
+.seat button {
+  margin-top: 6px;
+  cursor: pointer;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.seat button:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.08);
+}
+
+/* ----------------- Responsive ----------------- */
+@media (max-width: 1400px) {
+  .seat-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .seat-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .seat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .seat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

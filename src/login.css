@@ -1,0 +1,131 @@
+
+:root {
+  --primary-color: #ff5722;
+  --primary-gradient: linear-gradient(135deg, #ff9800, #ff5722);
+  --primary-gradient-hover: linear-gradient(135deg, #ffb74d, #ff7043);
+  --bg-gradient: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  --card-gradient: linear-gradient(135deg, #ffffffcc, #f0f4f8);
+  --input-border: #ccc;
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --shadow-dark: rgba(0, 0, 0, 0.2);
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  color: white;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-gradient);
+  display: flex;
+  padding:20px;
+
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* ---------- AUTH CONTAINER ---------- */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  background: var(--card-gradient);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px var(--shadow-medium);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px var(--shadow-dark);
+}
+
+.auth-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  letter-spacing: 1px;
+}
+
+
+.auth-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-controls input {
+  padding: 14px 16px;
+     color: white;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  outline: none;
+  font-size: 1rem;
+  box-shadow: 0 3px 8px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.auth-controls input:focus {
+    color: white;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(255,87,34,0.15);
+}
+
+.auth-controls button {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--primary-gradient);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.auth-controls button:hover {
+  background: var(--primary-gradient-hover);
+  transform: translateY(-2px);
+}
+
+
+.auth-container p {
+  margin-top: 40px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.auth-container p span {
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.auth-container p span:hover {
+  color: #ff7043;
+}
+
+
+@media (max-width: 450px) {
+  .auth-container {
+    padding: 30px 20px;
+  }
+
+  .auth-container h1 {
+    font-size: 1.8rem;
+  }
+}
